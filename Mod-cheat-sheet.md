@@ -23,16 +23,16 @@ enum print_type_t
     PRINT_NO_NOTIFY = (1 << 4) // Bitflag, don't put on notify
 };
 ```
-
-All `gi.Loc...` functions can take variable arguments.
 If you don't need to supply variable arguments for var replacement, you can use 
-* `Client_Print()` to print directly to a client
-* `Center_Print()` to center print directly to a client
-* `Broadcast_Print()` to broadcast to all connected clients
-* `Com_Print()` to print to non-client targets (logs, console, etc)
-* `Com_Error()` to print error messages
+* `Client_Print(ent, msg)` to print directly to a client
+* `Center_Print(ent, msg)` to center print directly to a client
+* `Broadcast_Print(ent, msg)` to broadcast to all connected clients
+* `Com_Print(msg)` to print to non-client targets (logs, console, etc)
+* `Com_Error(msg)` to print error messages
 
 ***
+All `gi.Loc...` functions can take variable arguments:
+
 `gi.LocClient_Print()` is used to send a message directly to a client, and specifies where the message will be displayed.  It can take variable arguments, as in this example:
 ```
 gi.LocClient_Print(ent, PRINT_MEDIUM, "%s died!", ent->client->pers.netname);
@@ -41,6 +41,10 @@ gi.LocClient_Print(ent, PRINT_MEDIUM, "%s died!", ent->client->pers.netname);
 `gi.LocBroadcast_Print()` is used to broadcast a message to all connected clients, and uses the same `print_type_t` parameter.
 
 If you want to only Center Print to a client, use `gi.LocCenter_Print()`.
+
+`gi.Com_PrintFmt()` and `gi.Com_ErrorFmt()` operate the same as `Com_Print()` and `Com_Error()` except they can take a variable set of arguments for variable replacement.
+
+
 ***
  
 
