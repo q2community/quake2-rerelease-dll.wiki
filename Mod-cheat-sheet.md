@@ -44,4 +44,29 @@ If you want to only Center Print to a client, use `gi.LocCenter_Print()`.
 ***
  
 
+### DMFLAGS
+
+The classic `DMFLAGS` has been revamped, and can be directly accessed via cvar integers.
+
+Classic method:
+```
+// dmflags->value flags
+#define DF_NO_HEALTH            1
+...
+
+if (flags & DF_NO_HEALTH)
+...
+```
+
+Q2R method:
+```
+cvar_t* g_no_health;
+...
+
+g_no_health = gi.cvar("g_no_health", "0", CVAR_NOFLAGS);
+...
+
+if (g_no_health->integer)
+...
+```
 
