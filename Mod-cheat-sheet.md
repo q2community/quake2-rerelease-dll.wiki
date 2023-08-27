@@ -1,0 +1,47 @@
+# Mod Cheat Sheet
+
+## Purpose
+
+To provide some easy-to-access information about creating or converting a mod for Q2R.
+
+### Messaging
+
+Names that begin with `Loc` indicate that the function requires a location to print, from this enum:
+
+```
+enum print_type_t
+{
+    PRINT_LOW = 0,	  // pickup messages
+    PRINT_MEDIUM = 1,     // death messages
+    PRINT_HIGH = 2,	  // critical messages
+    PRINT_CHAT = 3,	  // chat messages
+    PRINT_TYPEWRITER = 4, // centerprint but typed out one char at a time
+    PRINT_CENTER = 5,     // centerprint without a separate function (loc variants only)
+    PRINT_TTS = 6,        // PRINT_HIGH but will speak for players with narration on
+
+    PRINT_BROADCAST = (1 << 3), // Bitflag, add to message to broadcast print to all clients.
+    PRINT_NO_NOTIFY = (1 << 4) // Bitflag, don't put on notify
+};
+```
+
+All `gi.Loc...` functions can take variable arguments.
+If you don't need to supply variable arguments for var replacement, you can use 
+* `Client_Print()` to print directly to a client
+* `Center_Print()` to center print directly to a client
+* `Broadcast_Print()` to broadcast to all connected clients
+* `Com_Print()` to print to non-client targets (logs, console, etc)
+* `Com_Error()` to print error messages
+
+***
+`gi.LocClient_Print()` is used to send a message directly to a client, and specifies where the message will be displayed.  It can take variable arguments, as in this example:
+```
+gi.LocClient_Print(ent, PRINT_MEDIUM, "%s died!", ent->client->pers.netname);
+```
+
+`gi.LocBroadcast_Print()` is used to broadcast a message to all connected clients, and uses the same `print_type_t` parameter.
+
+If you want to only Center Print to a client, use `gi.LocCenter_Print()`.
+***
+ 
+
+
