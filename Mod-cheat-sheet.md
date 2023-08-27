@@ -74,3 +74,28 @@ if (g_no_health->integer)
 ...
 ```
 
+Here is the list of vanilla Q2R dmflags:
+```
+g_no_health
+g_no_items
+g_dm_weapons_stay
+g_dm_no_fall_damage
+g_dm_instant_items
+g_dm_same_level
+g_friendly_fire
+g_dm_force_respawn
+g_dm_force_respawn_time
+g_dm_spawn_farthest
+g_no_armor
+g_dm_allow_exit
+g_infinite_ammo
+g_dm_no_quad_drop
+g_dm_no_quadfire_drop
+g_no_mines
+g_dm_no_stack_double
+g_no_nukes
+g_no_spheres
+g_teamplay_armor_protect
+g_allow_techs
+```
+
