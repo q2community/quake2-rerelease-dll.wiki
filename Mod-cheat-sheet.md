@@ -99,3 +99,21 @@ g_teamplay_armor_protect
 g_allow_techs
 ```
 
+### Frame timings
+
+In Classic Q2, the `level` struct used a `framenum` to count the number of frames since the level loaded
+In Q2R, the `level` struct uses the `time` value
+
+Examples:
+
+Old code:
+`ent->nextthink = level.framenum + 10 * HZ;`
+New code:
+`ent->nextthink = level.time + 10_sec;`
+
+Old code:  
+`(level.framenum & 8)`
+New code:
+`( (level.time % (16 * FRAMETIME)) >= (8 * FRAMETIME) )`
+
+`(level.time.milliseconds() % 2000) >= 1000` == 1 second
