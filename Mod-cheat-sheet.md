@@ -127,39 +127,61 @@ New code:
 `(level.time.milliseconds() % 2000) >= 1000` == 1 second
 
 More examples:
+
 `knife->nextthink = level.framenum + (8000 * 10 / speed);`
+
 to: 
+
 `knife->nextthink = level.time + gtime_t::from_ms((8000 * 10) / speed);`
 
+
 `knife->nextthink = level.framenum + 4;`
+
 to:
+
 `knife->nextthink = level.time + gtime_t::from_ms(4);`
 
+
 `dropped->nextthink = level.framenum + 120 * HZ;`
+
 to:
+
 `dropped->nextthink = level.time + gtime_t::from_hz(120);`
+
 
 
 ### P_ProjectSource
 
 If your old P_Project source looked like this
+
 ```void P_ProjectSource(gclient_t* client, vec3_t point, vec3_t distance, vec3_t forward, vec3_t right, vec3_t result)```
+
 and you called it like so
+
 `P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);`
+
 convert to the new P_ProjectSource:
+
 `P_ProjectSource(ent, ent->client->v_angle, offset, start, forward);`
+
+
 
 ### vectoangles
 
 Old vectoangles:
+
 ```void vectoangles (vec3_t value1, vec3_t angles)```
 
-Old code:
-`vectoangles(ent->velocity, move_angles);`
-New code:
-vec3_t move_angles;
-`move_angles = vectoangles(ent->velocity);`
 
+Old code:
+
+`vectoangles(ent->velocity, move_angles);`
+
+New code:
+
+```vec3_t move_angles;
+move_angles = vectoangles(ent->velocity);
+```
 
 
 
