@@ -179,7 +179,8 @@ Old code:
 
 New code:
 
-```vec3_t move_angles;
+```
+vec3_t move_angles;
 move_angles = vectoangles(ent->velocity);
 ```
 
