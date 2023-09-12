@@ -205,3 +205,10 @@ else
 	G_FmtTo(inipath, "{}/{}", GAMEVERSION, "action.ini");
 ```
 
+### Player names
+
+There's not an established single way to get the actual player name, historically you could always depend on `ent->client->pers.netname`
+
+In LAN games for example, this may result in a value such as `$$P0`.  This has to do with the integration with Playfab, and if you aren't using it, you can run into this problem.
+
+One suggestion has been to utilize `G_EncodedPlayerName()` such as `G_EncodedPlayerName( ent ).c_str()`
