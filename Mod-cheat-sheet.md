@@ -184,5 +184,24 @@ vec3_t move_angles;
 move_angles = vectoangles(ent->velocity);
 ```
 
+### String copying
+Examples:
 
+```
+ininame = gi.cvar("ininame", "action.ini", 0);
+if (ininame->string && *(ininame->string))
+	sprintf(inipath, "%s/%s", GAMEVERSION, ininame->string);
+else
+	sprintf(inipath, "%s/%s", GAMEVERSION, "action.ini");
+```
+
+to:
+
+```
+ininame = gi.cvar("ininame", "action.ini", CVAR_NOFLAGS);
+if (ininame->string && *(ininame->string))
+	G_FmtTo(inipath, "{}/{}", GAMEVERSION, ininame->string);
+else
+	G_FmtTo(inipath, "{}/{}", GAMEVERSION, "action.ini");
+```
 
