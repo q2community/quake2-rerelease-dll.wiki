@@ -198,11 +198,18 @@ else
 to:
 
 ```
+cvar_t* ininame;
+
 ininame = gi.cvar("ininame", "action.ini", CVAR_NOFLAGS);
-if (ininame->string && *(ininame->string))
-	G_FmtTo(inipath, "{}/{}", GAMEVERSION, ininame->string);
-else
-	G_FmtTo(inipath, "{}/{}", GAMEVERSION, "action.ini");
+std::string filename;
+
+if (ininame->string && *(ininame->string)){
+    filename = ininame->string;
+} else {
+    filename = "action.ini";
+}
+
+std::string filepath = fmt::format("rerelease/{}/{}", GAMEVERSION, filename);
 ```
 
 ### Player names
