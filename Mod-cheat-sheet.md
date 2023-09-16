@@ -133,15 +133,13 @@ More examples:
 to: 
 
 `knife->nextthink = level.time + gtime_t::from_ms((8000 * 10) / speed);`
-
-
+-
 `knife->nextthink = level.framenum + 4;`
 
 to:
 
 `knife->nextthink = level.time + gtime_t::from_ms(4);`
-
-
+-
 `dropped->nextthink = level.framenum + 120 * HZ;`
 
 to:
