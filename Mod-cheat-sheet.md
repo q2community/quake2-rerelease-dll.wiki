@@ -218,7 +218,7 @@ if (ininame->string && *(ininame->string)){
     filename = "action.ini";
 }
 
-std::string filepath = fmt::format("rerelease/{}/{}", GAMEVERSION, filename);
+std::string filepath = fmt::format("{}/{}", GAMEVERSION, filename);
 ```
 
 #### Player names
