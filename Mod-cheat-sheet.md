@@ -4,7 +4,18 @@
 
 To provide some easy-to-access information about creating or converting a mod for Q2R.
 
-### Messaging
+### Client
+#### Textures and HUD
+
+In most sourceports, you must have both a palettized `pcx` or `wal` file present to set the dimensions of a texture or skin, then a truecolor texture (`png`, `jpg`) will paint over top of it.  If a client is missing the `pcx` or `wal` file, the texture will not know what dimensions it needs to constraint itself to and will be out of alignment/blown up.  This is also true for HUD elements.
+
+In the rerelease, you can use palettized OR truecolor files independently from another, which means your 512x512 truecolor `.jpg` texture will look huge when you were expecting the 32x32 `.wal` file to set its size, so you will need to resize your truecolor textures accordingly.
+
+
+***
+
+### Gamelib
+#### Messaging
 
 Names that begin with `Loc` indicate that the function requires a location to print, from this enum:
 
@@ -48,7 +59,7 @@ If you want to only Center Print to a client, use `gi.LocCenter_Print()`.
 ***
  
 
-### DMFLAGS
+#### DMFLAGS
 
 The classic `DMFLAGS` has been revamped, and can be directly accessed via cvar integers.
 
@@ -99,7 +110,7 @@ g_teamplay_armor_protect
 g_allow_techs
 ```
 
-### Frame timings
+#### Frame timings
 
 In Classic Q2, the `level` struct used a `framenum` to count the number of frames since the level loaded
 In Q2R, the `level` struct uses the `time` value
@@ -164,7 +175,7 @@ convert to the new P_ProjectSource:
 
 
 
-### vectoangles
+#### vectoangles
 
 Old vectoangles:
 
@@ -182,7 +193,7 @@ vec3_t move_angles;
 move_angles = vectoangles(ent->velocity);
 ```
 
-### String copying
+#### String copying
 Examples:
 
 ```
@@ -210,7 +221,7 @@ if (ininame->string && *(ininame->string)){
 std::string filepath = fmt::format("rerelease/{}/{}", GAMEVERSION, filename);
 ```
 
-### Player names
+#### Player names
 
 There's not an established single way to get the actual player name, historically you could always depend on `ent->client->pers.netname`
 
